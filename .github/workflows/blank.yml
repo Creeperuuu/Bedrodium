@@ -41,7 +41,7 @@ jobs:
           }
 
       - name: Install XMake
-        uses: xmake-io/setup-xmake@v1
+        uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: ">=2.9.0"
 
