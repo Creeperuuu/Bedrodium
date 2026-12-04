@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "diagnostics": {
+        "enable_present_hook": true,
+        "collect_graphics_info": true,
+        "spike_threshold_ms": 50.0,
+        "frame_window_size": 600
+    },
+    "overlay": {
+        "enabled": false,
+        "show_percentiles": true
+    },
+    "logging": {
+        "log_frame_stats": false,
+        "log_interval_seconds": 30
+    }
+}
