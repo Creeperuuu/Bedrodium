@@ -20,6 +20,11 @@ jobs:
         with:
           arch: x64
 
+      - name: Set up LLVM
+        uses: ZhongRuoyu/setup-llvm@v0
+        with:
+          llvm-version: 22
+
       - name: Set up xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
@@ -27,8 +32,9 @@ jobs:
 
       - name: Build mod
         run: |
-          xmake f -m release --with_mod=y -y
-          xmake -y
+          xmake repo -u
+          xmake f -a x64 -m release -p windows --with_mod=y -v -y
+          xmake -v -y
 
       - name: Upload mod artifact
         uses: actions/upload-artifact@v4
