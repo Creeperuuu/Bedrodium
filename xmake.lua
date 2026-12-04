@@ -10,7 +10,7 @@ option("with_mod")
 option_end()
 
 if has_config("with_mod") then
-    add_requires("levilamina 26.60.8", {configs = {target_type = "client"}})
+    add_requires("levilamina 26.60.12", {configs = {target_type = "client"}})
     add_requires("levibuildscript 0.6.2")
 
     target("Fluidium")
