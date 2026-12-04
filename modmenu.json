@@ -1,0 +1,227 @@
+{
+  "authors": [
+    "Craftandoof"
+  ],
+  "license": "See README",
+  "icon": "icon.png",
+  "badges": [
+    "client"
+  ],
+  "config": {
+    "files": [
+      {
+        "path": "config/config.json",
+        "hidden": [
+          "version"
+        ],
+        "listedOnly": true,
+        "restartRequired": false,
+        "sections": [
+          {
+            "title": {
+              "en_US": "General"
+            },
+            "options": [
+              {
+                "key": "general.enabled",
+                "label": {
+                  "en_US": "Enabled"
+                }
+              },
+              {
+                "key": "general.debugOverlay",
+                "label": {
+                  "en_US": "Log status every 5 s"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "LOD data"
+            },
+            "options": [
+              {
+                "key": "lod.enabled",
+                "label": {
+                  "en_US": "LOD pipeline"
+                }
+              },
+              {
+                "key": "lod.distanceChunks",
+                "label": {
+                  "en_US": "LOD radius (chunks)"
+                },
+                "min": 8,
+                "max": 256,
+                "step": 1
+              },
+              {
+                "key": "lod.vanillaDistanceChunks",
+                "label": {
+                  "en_US": "Game render distance (chunks)"
+                },
+                "min": 2,
+                "max": 96,
+                "step": 1
+              },
+              {
+                "key": "lod.cacheMemoryMB",
+                "label": {
+                  "en_US": "RAM cache (MB)"
+                },
+                "min": 4,
+                "max": 1024,
+                "step": 4
+              },
+              {
+                "key": "lod.persistToDisk",
+                "label": {
+                  "en_US": "Save LOD cache next to the world"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Distant Generation"
+            },
+            "options": [
+              {
+                "key": "distantGeneration.enabled",
+                "label": {
+                  "en_US": "Provisional terrain beyond loaded chunks"
+                }
+              },
+              {
+                "key": "distantGeneration.maxMultiplier",
+                "label": {
+                  "en_US": "Max distance multiplier"
+                },
+                "min": 1,
+                "max": 2,
+                "step": 0.1
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Adaptive quality"
+            },
+            "options": [
+              {
+                "key": "adaptive.enabled",
+                "label": {
+                  "en_US": "Enabled"
+                }
+              },
+              {
+                "key": "adaptive.targetFrameMs",
+                "label": {
+                  "en_US": "Target frame time (ms)"
+                },
+                "min": 6,
+                "max": 34,
+                "step": 0.5
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Power"
+            },
+            "options": [
+              {
+                "key": "power.batteryAware",
+                "label": {
+                  "en_US": "React to low battery"
+                }
+              },
+              {
+                "key": "power.lowBatteryPercent",
+                "label": {
+                  "en_US": "Low battery threshold"
+                },
+                "min": 5,
+                "max": 50,
+                "step": 1,
+                "format": "%d%%"
+              },
+              {
+                "key": "power.respectPowerSave",
+                "label": {
+                  "en_US": "Respect Battery Saver"
+                }
+              },
+              {
+                "key": "memoryPressure.enabled",
+                "label": {
+                  "en_US": "React to low free RAM"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Chunk source (advanced)"
+            },
+            "options": [
+              {
+                "key": "gameBridge.useChunkHook",
+                "label": {
+                  "en_US": "Read loaded chunks"
+                }
+              },
+              {
+                "key": "gameBridge.useRenderHeightmap",
+                "label": {
+                  "en_US": "Use render heightmap"
+                }
+              },
+              {
+                "key": "gameBridge.heightmapXMajor",
+                "label": {
+                  "en_US": "Heightmap is x-major"
+                }
+              },
+              {
+                "key": "gameBridge.logFirstChunks",
+                "label": {
+                  "en_US": "Log first chunks"
+                }
+              },
+              {
+                "key": "gfx.hookDxgi",
+                "label": {
+                  "en_US": "Hook DXGI (renderer probe)"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Renderer probe"
+            },
+            "options": [
+              {
+                "key": "gfx.hookDxgi",
+                "label": {
+                  "en_US": "Read-only D3D12 probe (logs API, backbuffer, depth targets)"
+                }
+              },
+              {
+                "key": "gfx.probeLogEveryPresents",
+                "label": {
+                  "en_US": "Probe log interval (frames)"
+                },
+                "min": 60,
+                "max": 3600,
+                "step": 60
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

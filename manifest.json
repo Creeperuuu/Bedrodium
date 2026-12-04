@@ -1,0 +1,8 @@
+{
+  "name": "Fluidium",
+  "entry": "Fluidium.dll",
+  "version": "1.0.1",
+  "type": "native",
+  "platform": "client",
+  "description": "Distant-Horizons-style LOD data pipeline, adaptive quality and power awareness (CPU side; GPU renderer not implemented yet)."
+}
