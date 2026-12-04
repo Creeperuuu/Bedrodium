@@ -7,10 +7,11 @@ set_showmenu(true)
 set_values("server", "client")
 option_end()
 
--- Pin the LeviLamina version to the one installed in the target client
--- (the release that targets Minecraft Bedrock 1.26.60.05).
+-- Pin the LeviLamina version to the one installed in the target client.
+-- LeviLamina versions follow the Bedrock version scheme: 26.60.5 is the
+-- release that targets Minecraft Bedrock 1.26.60.05.
 -- Adjust the version here if your installed LeviLamina differs.
-add_requires("levilamina 1.8.0", {configs = {target_type = get_config("target_type")}})
+add_requires("levilamina 26.60.5", {configs = {target_type = get_config("target_type")}})
 add_requires("levibuildscript")
 
 if not has_config("vs_runtime") then
