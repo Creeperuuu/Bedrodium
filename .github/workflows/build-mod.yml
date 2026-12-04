@@ -25,6 +25,18 @@ jobs:
         with:
           llvm-version: 22
 
+      - name: Add LLVM to PATH
+        shell: pwsh
+        run: |
+          $llvmBin = Join-Path $env:LLVM_PATH "bin"
+          Add-Content -Path $env:GITHUB_PATH -Value $llvmBin
+          $env:PATH = "$llvmBin;$env:PATH"
+          $compiler = (Get-Command clang-cl.exe).Source
+          Write-Host "Using clang-cl: $compiler"
+          if ($compiler -ne (Join-Path $llvmBin "clang-cl.exe")) {
+            throw "Expected clang-cl from $llvmBin, found $compiler"
+          }
+
       - name: Set up xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
