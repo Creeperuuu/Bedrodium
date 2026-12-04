@@ -48,8 +48,9 @@ void BedrockRendererMod::enable() {
 void BedrockRendererMod::disable() {
     auto& runtime = core::Runtime::getInstance();
 
+    // Stop measuring and release graphics resources; full teardown happens in
+    // unload(). Logging stays alive until unload so disable messages appear.
     runtime.disablePresentHook();
-    runtime.shutdownLogging();
 
     enabled_ = false;
     core::Logger::info("BedrockRenderer disabled.");
