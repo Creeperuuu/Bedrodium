@@ -23,7 +23,7 @@ if has_config("with_mod") then
         add_cxflags("/utf-8")
         add_includedirs("src", "third_party")
         add_files("src/core/*.cpp", "src/mod/*.cpp", "src/gfx/*.cpp")
-        add_syslinks("d3d11", "d3d12", "dxgi")
+        add_syslinks("d3d11", "d3d12", "dxgi", "user32", "ole32", "uuid")
         add_files("third_party/lz4.c", "third_party/lz4hc.c", {languages = "c11"})
         add_packages("levilamina", "nlohmann_json")
         add_rules("@levibuildscript/linkrule")

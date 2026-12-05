@@ -43,10 +43,44 @@ jobs:
           xmake-version: '3.1.3'
 
       - name: Build mod
+        shell: pwsh
         run: |
-          xmake repo -u
-          xmake f -a x64 -m release -p windows --with_mod=y -v -y
-          xmake -v -y
+          $ErrorActionPreference = 'Continue'
+          xmake repo -u 2>&1 | Tee-Object -FilePath build.log
+          xmake f -a x64 -m release -p windows --with_mod=y -v -y 2>&1 | Tee-Object -FilePath build.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          xmake -v -y 2>&1 | Tee-Object -FilePath build.log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Report build errors
+        if: failure()
+        shell: pwsh
+        run: |
+          # Publish the failing lines as annotations so they are visible on the run page without opening the raw log.
+          if (Test-Path build.log) {
+            $pattern = 'error:|error C\d+|fatal error|LNK\d{4}|undefined symbol|unresolved external|not found|failed'
+            $hits = Select-String -Path build.log -Pattern $pattern | Where-Object { $_.Line -notmatch '^\s*-?\s*(checking|warning)' } | Select-Object -First 9
+            foreach ($h in $hits) {
+              $m = ($h.Line -replace '[\r\n%]', ' ').Trim()
+              if ($m.Length -gt 450) { $m = $m.Substring(0, 450) }
+              Write-Output "::error::$m"
+            }
+            $tail = (Get-Content build.log -Tail 12) -join ' | '
+            $tail = ($tail -replace '[%]', ' ')
+            if ($tail.Length -gt 900) { $tail = $tail.Substring($tail.Length - 900) }
+            Write-Output "::error title=last build output::$tail"
+          } else {
+            Write-Output "::error::build.log was not created"
+          }
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload mod artifact
         uses: actions/upload-artifact@v4

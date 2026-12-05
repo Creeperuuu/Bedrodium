@@ -27,7 +27,7 @@
 #include "mod/WindowsSystem.hpp"
 
 namespace fl {
-namespace {
+namespace detail {
 
 class Mod;
 Mod* gMod = nullptr;
@@ -215,7 +215,7 @@ void Mod::onChunkLoaded(LevelChunk& chunk) {
     mEngine.onChunkLoaded(snap);
 }
 
-}  // namespace
+}  // namespace detail
 }  // namespace fl
 
-LL_REGISTER_MOD(fl::Mod, fl::mod)
+LL_REGISTER_MOD(fl::detail::Mod, fl::detail::mod)

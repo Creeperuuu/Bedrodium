@@ -41,10 +41,10 @@ bool HZBOcclusionCuller::occludedCPU(const Pyramid& p, const Mat4& vp, const AAB
   const auto& m = p.mips[size_t(mip)];
   // Farthest stored depth over every texel the box touches (<= 2x2 at the chosen mip). The box is hidden only
   // if its nearest point is still behind that value.
-  float far = p.reverseZ ? 1e9f : -1e9f;
+  float farthest = p.reverseZ ? 1e9f : -1e9f;
   for (int y = y0; y <= y1; ++y) for (int x = x0; x <= x1; ++x) {
-    float s = m[size_t(y) * mw + x]; far = p.reverseZ ? std::min(far, s) : std::max(far, s); }
-  float limit = far;
+    float s = m[size_t(y) * mw + x]; farthest = p.reverseZ ? std::min(farthest, s) : std::max(farthest, s); }
+  float limit = farthest;
   return p.reverseZ ? (nearest + bias < limit) : (nearest - bias > limit);
 }
 
